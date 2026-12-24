@@ -38,3 +38,16 @@ body.playing{display:block;background:#09152e;overflow:hidden}
 #dialogue #line{min-height:3.48em}
 @media(max-width:355px){#count{font-size:14px}#hud button{font-size:13px;padding:0 8px}}
 @media(max-height:540px){#dialogue{min-height:70px}#dialogue #line{min-height:auto}}
+
+#choices{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+#choices button{border:1px solid #e6bb78;color:#ffe9c9;background:#152240;font:600 14px Arial;min-height:44px;border-radius:24px;padding:8px 14px}
+#choices button:first-of-type{background:#ffe0a6;color:#492132}
+#choices textarea{width:min(100%,440px);padding:9px;font:16px Georgia;resize:none}
+#objects{position:absolute;inset:0;pointer-events:none}
+.bauble{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border-radius:50%;width:50px;height:50px;font:25px Georgia;color:#fff4d7;background:radial-gradient(circle at 35% 25%,#fd755f,#b91e3e 50%,#580e29);border:2px solid #ffd590;box-shadow:0 4px 9px #0006,0 0 18px #ffbc5066}
+.bauble.opened{background:radial-gradient(circle at 32% 22%,#fff2bf,#f4bc4b 60%,#a05a24);color:#6d1f39}
+#act[hidden]{display:none}
+#dialogue.dating{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:400px){#choices button{padding:6px 10px;font-size:13px}}
+@media(max-height:540px){#choices{max-width:48%}#choices button{font-size:12px;min-height:36px;padding:4px 9px}.bauble{width:38px;height:38px;font-size:20px}}
+
