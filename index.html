@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Winter keepsake</title>
+<style>body{background:#15342d;color:#f8e4bd;text-align:center;font:20px Georgia;margin:26vh auto;padding:20px}</style></head>
+<body><h1>✦</h1><p>Open the complete invitation link to see your gift.</p>
+<script>
+(async()=>{
+const token=location.hash.slice(1);
+if(!/^[a-zA-Z0-9_-]{43}$/.test(token))return;
+const label=document.querySelector('p');
+label.textContent='Unwrapping your gift…';
+try{
+ const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),s=>s.charCodeAt(0));
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ const data=new Uint8Array(await (await fetch('gift.bin',{cache:'no-cache'})).arrayBuffer());
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
+ document.open();document.write(new TextDecoder().decode(clear));document.close();
+}catch{label.textContent='This gift could not open. Check your connection and try the full invitation link again.'}
+})();
+</script></body></html>

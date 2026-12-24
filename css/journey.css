@@ -1,0 +1,40 @@
+#demo{color:#ffe4af}
+#fit{width:min(225px,54vw);aspect-ratio:1;display:block;margin:auto;border:8px solid #fff8e8;border-radius:50%;touch-action:none;cursor:grab;box-shadow:0 4px 16px #45263344;background:#bd2841}
+#zoom{accent-color:var(--burgundy);width:175px;vertical-align:middle}
+body.playing{display:block;background:#09152e;overflow:hidden}
+.playing main,.playing .paper-grain{display:none}
+#walk{position:fixed;inset:0;color:#fffbea;background:#09152e;display:flex;flex-direction:column}
+#screen{display:block;width:100%;min-height:0;flex:1;touch-action:manipulation;cursor:pointer}
+#hud{position:absolute;top:0;padding:max(12px,env(safe-area-inset-top)) 14px 22px;display:flex;justify-content:space-between;align-items:center;width:100%;background:linear-gradient(#08122ac9,transparent);font:600 14px Arial;text-shadow:0 1px 5px #000}
+#hud button{min-height:44px;color:white;font:15px Arial;padding:0 12px;background:#0b173b99;border:1px solid #ffffff55;border-radius:28px}
+#dialogue{position:relative;background:linear-gradient(#172648,#0a142e);border-top:2px solid #dbb87e;padding:13px 14px max(14px,env(safe-area-inset-bottom));box-shadow:0 -10px 26px #09163066}
+#dialogue h2{color:#ffda94;font:26px var(--hand);letter-spacing:0;margin:0}
+#line{font:600 clamp(19px,2.8vw,25px)/1.16 var(--serif);max-width:32em;margin:6px auto;min-height:2.32em}
+#act{background:#ffe0a6;color:#492132;min-height:46px;font:bold 15px Arial;padding:10px 24px;border-radius:24px;box-shadow:inset 0 0 0 3px #ffe0a6,inset 0 0 0 4px #ad794c}
+#act:disabled{color:#ffdfad;background:transparent;box-shadow:none}
+@media(max-height:540px){#dialogue{padding:6px 16px;display:flex;align-items:center;gap:14px}#dialogue h2{display:none}#line{font-size:17px}#act{min-width:125px;font-size:13px}#hud{padding:5px}}
+#count{color:#ffcb86;font:18px Georgia;white-space:nowrap}
+#hud{z-index:4;pointer-events:none}
+#hud button{pointer-events:auto}
+#tasks{position:absolute;inset:0;pointer-events:none;overflow:hidden;touch-action:none}
+#tasks button{position:absolute;transform:translate(-50%,-50%);width:var(--size,52px);height:var(--size,52px);border-radius:50%;display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 2px 6px #00134288,0 0 18px #ffcd72ab,inset 0 0 0 3px #fff3ce;border:2px solid #d09440;background:#ffe9b5;color:#562039;font:700 25px Georgia;transition:background .2s,box-shadow .2s}
+#tasks button:focus-visible{outline:4px solid white;outline-offset:3px}
+#tasks button.done{background:#107268;color:white;pointer-events:none;box-shadow:0 0 18px #ffeb8c}
+#tasks button.hint{outline:4px dashed #fff;outline-offset:4px;box-shadow:0 0 32px 12px #ffaf26}
+#tasks button.star{background:#162451cc;color:#ffeaa1;font-size:31px}
+#tasks button.red{background:#bb1d38;color:white}
+#tasks button.hold{background:conic-gradient(#ffd34d var(--charge,0%),#182655 0);color:white;text-shadow:0 2px 4px #672426}
+#tasks button.card{border-radius:10px;background:#992441;color:white}
+#tasks button.up{background:#fff4d5;color:#6f2339}
+#tasks button.destination{background:#1c224599;color:white;border:2px dashed white;box-shadow:none}
+#tasks button.popcorn{background:none;border:none;box-shadow:none;font-size:31px;color:#ffda86;filter:drop-shadow(0 2px 3px #261622)}
+#surprise{position:absolute;left:50%;transform:translate(-50%,-50%);min-width:85px;height:76px;pointer-events:auto;border-radius:10px;color:#fff6cc;font:bold 15px Arial;text-shadow:0 1px 4px black;background:linear-gradient(90deg,#a82440 41%,#e9ae53 41% 59%,#a82440 59%);box-shadow:0 0 24px #ffdb8e;border:2px solid #ffd887}
+#surprise:before{content:'🎀';position:absolute;font-size:35px;top:-27px;left:50%;transform:translateX(-50%)}
+#surprise span{display:block;background:#661834;padding:6px;border-radius:4px}
+#surprise[hidden]{display:none}
+#tasks svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#act.assist{background:transparent;box-shadow:none;color:#ffdda5;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+#dialogue{min-height:168px}
+#dialogue #line{min-height:3.48em}
+@media(max-width:355px){#count{font-size:14px}#hud button{font-size:13px;padding:0 8px}}
+@media(max-height:540px){#dialogue{min-height:70px}#dialogue #line{min-height:auto}}
