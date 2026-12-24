@@ -1,0 +1,29 @@
+#cabin{margin:auto;padding:0;border:1px solid #c08f5c;border-radius:20px;background:#fff4df;color:#442419;max-width:96vw;max-height:96dvh;overflow:auto;font:16px var(--sans);overscroll-behavior:contain}
+#cabin::backdrop{background:#170e0aea}
+.roomGrid{display:grid;grid-template-columns:min(47vw,72dvh,590px) min(44vw,420px);align-items:center}
+#cabin canvas{width:100%;display:block;cursor:pointer}
+.roomMenu{text-align:center;padding:24px}
+.roomMenu small{font:600 10px var(--sans);letter-spacing:2px;color:#946539}
+#cabin h2{font:700 clamp(28px,3vw,39px)/1 var(--serif);margin:12px 0}
+#cabin p{font:22px/1.1 var(--hand);margin:8px auto 18px;min-height:3.3em;max-width:350px}
+#cabin nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#cabin button,#cabin input{font:600 14px var(--sans);border:1px solid #bd996f;border-radius:12px;color:#63342a;background:#fffbef;min-height:43px;padding:6px 9px;cursor:pointer}
+#cabin button[aria-pressed=true]{background:#873637;color:white}
+#cabin button:hover{box-shadow:inset 0 0 0 2px #eab662}
+#cabin input:not([hidden]){width:90px;cursor:text}
+.roomOptions,#cabin footer{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.roomOptions{margin:12px auto;padding:12px 0;min-height:76px;border-block:1px dashed #bb9462}
+#cabin .roomReset{border:none;background:none;text-decoration:underline;font-weight:400}
+#cabin .roomExit{background:#244e40;color:#fff;padding-inline:16px}
+.roomSave{font:12px/1.3 var(--sans);margin-top:8px}
+#visit:not([hidden]){display:block;margin:8px auto}
+@media(max-width:720px){
+.roomGrid{display:block;width:min(94vw,460px)}
+#cabin canvas{width:min(100%,42dvh);margin:auto;border-radius:12px}
+.roomMenu{padding:10px}
+.roomMenu small{display:none}
+#cabin h2{margin:0}
+#cabin p{font-size:19px;min-height:2.2em;margin:6px auto}
+.roomOptions{margin:6px auto;padding:6px 0;min-height:56px}
+#cabin button,#cabin input{font-size:13px;padding:5px 7px}
+}
